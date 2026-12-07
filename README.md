@@ -11,7 +11,7 @@ Built at the Claude Code Build Day, GIFT City, Gandhinagar (Everyday track).
 1. **Kavach scam dataset** (`scam-data.js`, always on, works offline)
    - **19 warning-sign patterns** in English, Hinglish, Hindi and Gujarati: arrest threats, fake officers, secrecy, urgency, money requests, KYC, OTP or UPI PIN requests, guaranteed returns, task jobs, lottery, relative-in-trouble, sextortion, APK links and more.
    - **22 known scam messages** across 11 categories. New messages are compared using character-trigram similarity, which works across scripts and spelling variations. You'll see results like "Matches a known KYC scam (61% similar)".
-   - **Link checks**: official domains for 25 Indian banks, shops, couriers, utilities and government sites. It flags lookalikes (e.g. `sbi-kyc-update.in`, `fedx-in.co`), URL shorteners and risky domain endings like `.xyz`.
+   - **Link checks**: official domains for 40 Indian banks, shops, couriers, telecoms, apps, utilities and government sites. It flags lookalikes (e.g. `sbi-kyc-update.in`, `fedx-in.co`), URL shorteners and risky domain endings like `.xyz`.
    - **Safe signals** lower the score, e.g. genuine bank OTPs that say "do not share".
 2. **Gemini Nano** (optional, on-device, free): Chrome's built-in model. When it's available, Kavach combines both results: 55% Nano, 45% dataset. Nano catches new wordings the dataset hasn't seen. It replies in English, so the Gujarati and Hindi text comes from Kavach's own translations.
 

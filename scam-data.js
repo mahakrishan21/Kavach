@@ -59,7 +59,8 @@ window.KAVACH_DATA = {
       r: { en: "Moves you to Telegram or private chat, away from official channels.", hi: "आपको टेलीग्राम या निजी चैट पर ले जाता है।", gu: "તમને ટેલિગ્રામ કે ખાનગી ચેટ પર લઈ જાય છે." } },
     { id: "personal_no", w: 10, cat: "general", re: "(call|contact|संपर्क|સંપર્ક)[^.\\n]{0,40}(\\+91[\\s-]?)?[6-9]\\d{4}\\s?\\d{5}",
       r: { en: "Gives a personal mobile number instead of an official helpline.", hi: "आधिकारिक हेल्पलाइन की जगह निजी मोबाइल नंबर देता है।", gu: "સત્તાવાર હેલ્પલાઇનને બદલે અંગત મોબાઇલ નંબર આપે છે." } },
-    { id: "otp_ask", w: 30, cat: "kyc_phishing", re: "(share|send|tell|bata(o|ye)|बताएं|જણાવો)[^.\\n]{0,20}\\bOTP\\b|OTP[^.\\n]{0,20}(share|send|bhejo|बताएं|મોકલો)",
+    /* the (?<!…) guards skip warnings such as "do not share this OTP", which genuine banks send */
+    { id: "otp_ask", w: 30, cat: "kyc_phishing", re: "(?<!(do not|don'?t|never|mat|न|ન)\\s{1,3})(share|send|tell|bata(o|ye)|बताएं|જણાવો)[^.\\n]{0,20}\\bOTP\\b|OTP[^.\\n]{0,20}(?<!(do not|don'?t|never|mat|न|ન)\\s{1,3})(share|send|bhejo|बताएं|મોકલો)",
       r: { en: "Asks for your OTP. No bank or company ever asks for it.", hi: "आपका OTP मांगता है। कोई बैंक या कंपनी कभी OTP नहीं मांगती।", gu: "તમારો OTP માંગે છે. કોઈ બેંક કે કંપની ક્યારેય OTP માંગતી નથી." } }
   ],
 
@@ -76,11 +77,15 @@ window.KAVACH_DATA = {
     amazon: ["amazon.in", "amazon.com"], flipkart: ["flipkart.com"], fedex: ["fedex.com"], bluedart: ["bluedart.com"], dhl: ["dhl.com"],
     indiapost: ["indiapost.gov.in"], paytm: ["paytm.com"], phonepe: ["phonepe.com"], gpay: ["pay.google.com"],
     irctc: ["irctc.co.in"], uidai: ["uidai.gov.in"], incometax: ["incometax.gov.in"], epfo: ["epfindia.gov.in"],
-    torrentpower: ["torrentpower.com"], ugvcl: ["ugvcl.com"], mgvcl: ["mgvcl.com"], dgvcl: ["dgvcl.com"], pgvcl: ["pgvcl.com"]
+    torrentpower: ["torrentpower.com"], ugvcl: ["ugvcl.com"], mgvcl: ["mgvcl.com"], dgvcl: ["dgvcl.com"], pgvcl: ["pgvcl.com"],
+    netflix: ["netflix.com"], hotstar: ["hotstar.com"], jio: ["jio.com"], airtel: ["airtel.in", "airtel.com"], bsnl: ["bsnl.co.in"],
+    myntra: ["myntra.com"], meesho: ["meesho.com"], swiggy: ["swiggy.com"], zomato: ["zomato.com"], whatsapp: ["whatsapp.com"],
+    npci: ["npci.org.in"], licindia: ["licindia.in"], mahadiscom: ["mahadiscom.in"], tatapower: ["tatapower.com"], adanielectricity: ["adanielectricity.com"]
   },
   trustedSuffixes: [".gov.in", ".nic.in", ".bank.in"],
   shorteners: ["bit.ly", "tinyurl.com", "cutt.ly", "rb.gy", "t.ly", "is.gd", "shorturl.at", "goo.su"],
-  riskyTlds: [".xyz", ".top", ".click", ".buzz", ".icu", ".shop", ".online", ".live", ".site", ".vip", ".cc"],
+  riskyTlds: [".xyz", ".top", ".click", ".buzz", ".icu", ".shop", ".online", ".live", ".site", ".vip", ".cc",
+              ".help", ".link", ".support", ".bid", ".cfd", ".sbs", ".rest", ".lol", ".club", ".store", ".website", ".cloud", ".life", ".pro", ".monster", ".cyou"],
 
   /* Known scam message templates (made up, based on common reported patterns).
      New messages are compared to these for similarity. */
