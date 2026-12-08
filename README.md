@@ -26,6 +26,10 @@ Auto mode uses Gemini Nano plus the dataset when Chrome supports it, and the dat
 
 Patterns were tuned using these sets, so real-world accuracy will be lower. That gap is what Gemini Nano is for.
 
+## Run locally
+
+`npm run dev`, then open http://127.0.0.1:4173/ (no install needed). `npm test` runs the accuracy check.
+
 ## Deploy (static, about 1 minute)
 
 Upload `index.html`, `scam-data.js` and the header file:
@@ -61,7 +65,9 @@ Edit `scam-data.js`: add a pattern (`re`, weight `w`, category, reasons in 3 lan
 ```
 index.html        the app (no build step)
 scam-data.js      the scam dataset: patterns, known scams, official domains, translations
-tests/check.mjs   accuracy test (node tests/check.mjs)
+tests/check.mjs   accuracy test (npm test)
+serve.mjs         local preview with the real security headers (npm run dev → http://127.0.0.1:4173/)
+package.json      npm scripts only, no dependencies
 vercel.json       security headers for Vercel
 _headers          security headers for Netlify
 .gitignore
