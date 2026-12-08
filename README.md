@@ -10,8 +10,10 @@ Built at the Claude Code Build Day, GIFT City, Gandhinagar (Everyday track). Dev
 
 ## Using it
 
-- **The checker is the first thing on the page.** Paste the message or add a screenshot, then press **Check this message**. On a computer the result appears beside the form; on a phone the page scrolls to it.
+- **The top bar** shows the Kavach logo, "Works offline · Checked on your device", a **What it can't do** button, a **Helpline 1930** button (tap to call) and the language switcher. On smaller screens it slims down to icons so it stays on one row.
+- **The checker is the first thing on the page.** Paste the message or add a screenshot, then press **Check this message**. On a computer the result appears beside the form (the form stays in view while you scroll a long result); on a phone the page scrolls to it.
 - **Try a sample** if you have no message to hand: six made-up examples are shown, with **+6 more** for the rest. A red dot marks a scam example and a green dot a genuine one.
+- **While it checks**, a short screen shows the message being scanned and three checks completing one by one: warning words (19 patterns), known scams (22 messages) and links (40 official sites).
 - **The result shows:**
   - a verdict in the chosen language with a risk score from 0 to 100, and how closely the message matches a known scam;
   - a short explanation, with a **Listen** button that reads it aloud;
@@ -20,7 +22,12 @@ Built at the Claude Code Build Day, GIFT City, Gandhinagar (Everyday track). Dev
   - for scams and suspicious messages, the **1930** helpline, a ready-to-send family alert and a cybercrime complaint draft, each with a copy button.
 - **Language:** switch between ગુજરાતી, हिन्दी and English at the top at any time. The result changes language straight away.
 - **Checker settings** (collapsed under the form) chooses Auto, Gemini Nano or the offline scam data.
-- Works in light and dark mode, on phones, tablets and computers. Animations turn off when the device asks for reduced motion.
+- **Further down the page:**
+  - **How Kavach decides:** the four checks in plain words.
+  - **Common scams in India:** 11 scam types, each with a line showing how it usually sounds. Tap **Check an example** to run a real example of that scam through the checker.
+  - **What Kavach can't do:** the limits, listed below.
+  - **Accuracy check · for testers:** runs the sample set in the browser.
+- **Look:** a clean light theme with one blue accent, on phones, tablets and computers. After a check the whole page takes on a soft red, amber or green tint to match the verdict. Animations turn off when the device asks for reduced motion.
 
 ## How it decides
 
@@ -67,10 +74,16 @@ The live site deploys from `main` on Vercel. Any static host works: upload `inde
 
 ## Limits
 
-- Kavach judges the message itself. It doesn't look up phone numbers or bank accounts in fraud databases.
-- Everyday messages that mention paying or transferring money "today" can come out as suspicious.
-- Reading screenshots needs Gemini Nano (or Claude inside claude.ai). The dataset alone works on text.
-- No voice notes yet.
+The page lists these under **What Kavach can't do** (the button in the top bar jumps there).
+
+- **It reads the message, not the sender.** It doesn't look up phone numbers, UPI IDs or bank accounts in fraud records.
+- **"Looks safe" is not a guarantee.** New scam wordings can slip through, and everyday messages about paying or transferring money "today" can come out as suspicious.
+- **Only 40 websites are known.** A genuine site outside the list is shown as "not a known official website".
+- **Screenshots need an AI checker:** Gemini Nano (desktop Chrome) or Claude inside claude.ai. The dataset alone works on text.
+- **Gemini Nano is desktop Chrome only:** Chrome 148+ on Windows, Mac, Linux or Chromebook Plus, about 22 GB free space, one-time download; not on Android or iOS. It is Chrome's built-in on-device model, not Google's [Gemini in Chrome](https://gemini.google/overview/gemini-in-chrome/) assistant, which Kavach does not use.
+- **Inside claude.ai, Claude checks in the cloud**, so the message is sent to Claude.
+- **No calls or voice notes.** Type what the caller said instead.
+- **Read-aloud uses the device's own voice**, which may sound wrong without a Gujarati or Hindi voice installed.
 - This is guidance, not legal advice. Report fraud on **1930** or at **cybercrime.gov.in**. Report suspicious calls and SMS through Chakshu at **sancharsaathi.gov.in**.
 
 ## Files
