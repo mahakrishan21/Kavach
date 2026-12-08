@@ -1,61 +1,74 @@
 # Kavach: a scam shield for Indian families (no API key)
 
+**Live:** https://kavach-rho-peach.vercel.app
+
 Paste a WhatsApp or SMS message, or upload a screenshot. Kavach says whether it's a **scam, suspicious, or safe**, marks the warning signs, and explains in **Gujarati, Hindi or English**. It can read the result aloud for elders. For anything that isn't safe, it also gives a family alert, a cybercrime.gov.in complaint draft and the **1930** helpline.
 
-**No API key, no server, no cost.** Everything runs on the visitor's own device.
+**No API key, no server, no cost.** With the built-in scam data or Gemini Nano, the check runs on the visitor's own device.
 
-Built at the Claude Code Build Day, GIFT City, Gandhinagar (Everyday track).
+Built at the Claude Code Build Day, GIFT City, Gandhinagar (Everyday track). Developed by Mack ([Mahakrishan.com](https://mahakrishan.com)).
+
+## Using it
+
+- **The checker is the first thing on the page.** Paste the message or add a screenshot, then press **Check this message**. On a computer the result appears beside the form; on a phone the page scrolls to it.
+- **Try a sample** if you have no message to hand: six made-up examples are shown, with **+6 more** for the rest. A red dot marks a scam example and a green dot a genuine one.
+- **The result shows:**
+  - a verdict in the chosen language with a risk score from 0 to 100, and how closely the message matches a known scam;
+  - a short explanation, with a **Listen** button that reads it aloud;
+  - the message with each warning sign highlighted, and the reason for each one;
+  - what to do now;
+  - for scams and suspicious messages, the **1930** helpline, a ready-to-send family alert and a cybercrime complaint draft, each with a copy button.
+- **Language:** switch between ગુજરાતી, हिन्दी and English at the top at any time. The result changes language straight away.
+- **Checker settings** (collapsed under the form) chooses Auto, Gemini Nano or the offline scam data.
+- Works in light and dark mode, on phones, tablets and computers. Animations turn off when the device asks for reduced motion.
 
 ## How it decides
 
 1. **Kavach scam dataset** (`scam-data.js`, always on, works offline)
    - **19 warning-sign patterns** in English, Hinglish, Hindi and Gujarati: arrest threats, fake officers, secrecy, urgency, money requests, KYC, OTP or UPI PIN requests, guaranteed returns, task jobs, lottery, relative-in-trouble, sextortion, APK links and more.
-   - **22 known scam messages** across 11 categories. New messages are compared using character-trigram similarity, which works across scripts and spelling variations. You'll see results like "Matches a known KYC scam (61% similar)".
-   - **Link checks**: official domains for 40 Indian banks, shops, couriers, telecoms, apps, utilities and government sites. It flags lookalikes (e.g. `sbi-kyc-update.in`, `fedx-in.co`), URL shorteners and risky domain endings like `.xyz`.
-   - **Safe signals** lower the score, e.g. genuine bank OTPs that say "do not share".
+   - **22 known scam messages** across 11 categories. New messages are compared using character-trigram similarity, which works across scripts and spelling variations. You'll see results like "81% like a known scam".
+   - **Link checks**: official domains for 40 Indian banks, shops, couriers, telecoms, apps, utilities and government sites (SBI, HDFC, Amazon, FedEx, Jio, Airtel, Netflix, Swiggy, Torrent Power, UIDAI and more). It flags lookalikes (e.g. `sbi-kyc-update.in`, `netflix-billing.help`), URL shorteners and 27 risky domain endings such as `.xyz`, `.help`, `.link` and `.support`.
+   - **Safe signals** lower the score. A genuine bank OTP that says "do not share this OTP" is not treated as an OTP request.
 2. **Gemini Nano** (optional, on-device, free): Chrome's built-in model. When it's available, Kavach combines both results: 55% Nano, 45% dataset. Nano catches new wordings the dataset hasn't seen. It replies in English, so the Gujarati and Hindi text comes from Kavach's own translations.
 
-Auto mode uses Gemini Nano plus the dataset when Chrome supports it, and the dataset alone otherwise. Opened inside claude.ai, it can also use Claude with no key.
+Auto mode uses Gemini Nano plus the dataset when Chrome supports it, and the dataset alone otherwise. Opened inside claude.ai, it can also use Claude with no key; in that case the message is sent to Claude, and the result says "Checked by Claude (cloud)".
+
+### Turning on Gemini Nano
+Desktop Chrome 148+ (Windows, Mac, Linux or Chromebook Plus), about 22 GB free disk space, and the page opened from the live site or localhost. Open **Checker settings**, pick "Gemini Nano + scam data", check a message, and the model downloads once. Check `chrome://on-device-internals` if it doesn't start. It isn't available on Android or iOS; phones use the dataset.
 
 ## Accuracy
 
-`node tests/check.mjs` (no dependencies):
+`npm test` (or `node tests/check.mjs`, no dependencies):
 - 12/12 demo samples (9 scams in 3 languages, 3 genuine messages including a real-looking power bill)
 - 22/22 known-scam messages
 - 11/11 extra messages (5 scams, 1 vague, 5 genuine)
 
-Patterns were tuned using these sets, so real-world accuracy will be lower. That gap is what Gemini Nano is for.
-
-## Run locally
-
-`npm run dev`, then open http://127.0.0.1:4173/ (no install needed). `npm test` runs the accuracy check.
-
-## Deploy (static, about 1 minute)
-
-Upload `index.html`, `scam-data.js` and the header file:
-- **Netlify Drop**: drag this folder onto app.netlify.com/drop (uses `_headers`).
-- **Vercel**: run `npx vercel` in this folder (uses `vercel.json`).
-- **GitHub Pages**: Settings → Pages → Deploy from branch. GitHub Pages ignores custom headers; everything else works.
-
-### Turning on Gemini Nano
-Desktop Chrome 148+ (Windows, Mac, Linux or Chromebook Plus), about 22 GB free disk space, and the page opened from your own site or localhost. Pick "Gemini Nano + scam data", check a message, and the model downloads once. Check `chrome://on-device-internals` if it doesn't start. It isn't available on Android or iOS; phones use the dataset.
+Patterns were tuned using these sets, so real-world accuracy will be lower. That gap is what Gemini Nano is for. The same test runs in the page under **Accuracy check · for testers**.
 
 ## Security and privacy
 
-- **No secrets anywhere.** There are no API keys, tokens or backend. `.gitignore` still blocks `.env` files in case one is added later.
-- **Nothing leaves the device.** The dataset and Gemini Nano run locally. Messages are never sent, stored or logged.
+- **No secrets anywhere.** There are no API keys, tokens or backend. `.gitignore` blocks `.env` files in case one is added later.
+- **Messages stay on the device** with the scam data and Gemini Nano. They are never sent, stored or logged. The only outside request is for Google Fonts, which carries no message content.
 - **Script injection blocked.** Every message, quote and model answer is shown as text, never HTML.
-- **Prompt-injection guard.** The message is marked as untrusted, and Gemini Nano is told not to follow instructions in it. Its answer must match a fixed JSON format.
+- **Prompt-injection guard.** Both Claude and Gemini Nano are told the message is untrusted and must never be followed, and a message can't break out of its quotes in the prompt. Answers must match a fixed JSON format.
 - **Browser hardening** (`vercel.json` / `_headers`). The page can't connect to any other site, can't be embedded elsewhere, HSTS is on, `nosniff`, no referrer, and camera, mic and location are off.
-- Screenshots stay in the browser and are only passed to Gemini Nano on the device.
+- Screenshots stay in the browser and are only passed to Gemini Nano on the device (or Claude inside claude.ai).
 
 ## Add to the dataset
 
-Edit `scam-data.js`: add a pattern (`re`, weight `w`, category, reasons in 3 languages), a known scam message in `templates`, or an official domain in `brands`. Then run `node tests/check.mjs`.
+Edit `scam-data.js`: add a pattern (`re`, weight `w`, category, reasons in 3 languages), a known scam message in `templates`, an official domain in `brands`, or a risky ending in `riskyTlds` (the link check picks it up automatically). Then run `npm test`.
+
+## Deploy
+
+The live site deploys from `main` on Vercel. Any static host works: upload `index.html`, `scam-data.js` and the header file.
+- **Vercel**: uses `vercel.json` for the security headers.
+- **Netlify**: uses `_headers`.
+- **GitHub Pages**: ignores custom headers; everything else works.
 
 ## Limits
 
 - Kavach judges the message itself. It doesn't look up phone numbers or bank accounts in fraud databases.
+- Everyday messages that mention paying or transferring money "today" can come out as suspicious.
 - Reading screenshots needs Gemini Nano (or Claude inside claude.ai). The dataset alone works on text.
 - No voice notes yet.
 - This is guidance, not legal advice. Report fraud on **1930** or at **cybercrime.gov.in**. Report suspicious calls and SMS through Chakshu at **sancharsaathi.gov.in**.
@@ -63,12 +76,12 @@ Edit `scam-data.js`: add a pattern (`re`, weight `w`, category, reasons in 3 lan
 ## Files
 
 ```
-index.html        the app (no build step)
-scam-data.js      the scam dataset: patterns, known scams, official domains, translations
+index.html        the app (single file, no build step)
+scam-data.js      the scam dataset: patterns, known scams, official domains, risky endings, translations
 tests/check.mjs   accuracy test (npm test)
-serve.mjs         local preview with the real security headers (npm run dev → http://127.0.0.1:4173/)
-package.json      npm scripts only, no dependencies
 vercel.json       security headers for Vercel
 _headers          security headers for Netlify
+package.json      npm scripts only (test, plus a local preview), no dependencies
+serve.mjs         the local preview server
 .gitignore
 ```
